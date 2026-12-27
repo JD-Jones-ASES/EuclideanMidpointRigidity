@@ -51,14 +51,14 @@ equations then give J(ℓ)(u, v) = 0 for every ℓ and v.
 
 ## Removing a factor
 
-Write DC[w] for the derivative of C in direction w. On this ball let S consist
-of the vectors z satisfying DC[z] = 0 and J(ℓ)(z, v) = 0 everywhere for all ℓ
+Write DC(w) for the derivative of C in direction w. On this ball let S consist
+of the vectors z satisfying DC(z) = 0 and J(ℓ)(z, v) = 0 everywhere for all ℓ
 and v. It contains u. For z in S, the operator B = Kₓ(z, ·) is independent
-of x. The fourth-order equation gives DC[By](y, y, y) = 0. Polarization and
+of x. The fourth-order equation gives DC(By)(y, y, y) = 0. Polarization and
 commutation of derivatives imply that the fourth derivative of C along Bv
 vanishes. Extend the resulting polynomial of degree at most three in that
 coordinate to the whole line. Its continued fourth- and sixth-order equations
-force its spherical maximum to stay bounded. Hence DC[Bv] = 0. The remaining
+force its spherical maximum to stay bounded. Hence DC(Bv) = 0. The remaining
 quartic equations give a Killing vector field x ↦ Kₓ(Bv, Bv) with zero
 acceleration. This field is parallel. Polarization now gives Bv in S for
 every v. [Polynomial continuation](EuclideanMidpointRigidity/PolynomialCoordinate.lean) · [Products of fixed directions](EuclideanMidpointRigidity/FixedProducts.lean)

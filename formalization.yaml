@@ -2,12 +2,14 @@ version: v0.4
 project:
   name: Euclidean midpoint rigidity in every finite dimension
   description: >-
-    Let a smooth symmetric cubic tensor on a connected open subset of Euclidean
-    space define two dual connections by adding and subtracting its raised
-    tensor from the Euclidean connection. If the two canonical geodesic
-    midpoints have the same arithmetic mean as their endpoints for all nearby
-    pairs at every point, the cubic tensor is constant throughout the domain.
-    This proves Nielsen–Okamura Conjecture 9.1 in every finite dimension.
+    On a connected open subset of finite-dimensional Euclidean space, a
+    smooth symmetric cubic tensor defines two dual connections by adding
+    and subtracting its metric-raised product from the ordinary connection.
+    Suppose that near each point, for every pair of nearby endpoints, the two
+    short geodesics have midpoints whose sum equals the sum of the endpoints.
+    Then the tensor is constant on the domain. This proves Conjecture 9.1
+    of Nielsen and Okamura without restricting the tensor to scalar multiples
+    of a fixed cubic.
   authors: [JD Jones]
   responsible_maintainers: [JD Jones]
   license: MIT
@@ -15,18 +17,18 @@ classification:
   arxiv: [math.DG]
   msc2020: ["53B12"]
 sources:
-  - title: Euclidean midpoint rigidity in every finite dimension
-    type: original-proof
-    relationship: other
-    location: Proof.md
-    note: This development supplies the general-dimensional necessity proof.
   - title: Dual-connection midpoint matrix means and their Gauss composition
     authors: [Frank Nielsen, Kazuki Okamura]
     type: paper
     id: https://arxiv.org/abs/2609.07551v2
     location: Section 9, Conjecture 9.1 and Theorems 9.2–9.3
-    relationship: background
-    note: The paper poses the conjecture, derives a fourth-order obstruction and proves the scalar-multiple case.
+    relationship: adapts
+    note: >-
+      Section 9 supplies the problem and the fourth-order obstruction.
+      We derive the dual-pair case of Theorem 9.2 in Lean and extend the
+      midpoint consequence of Theorem 9.3 to arbitrary smooth symmetric cubics.
+      The paper states the general result as a conjecture. The proof here uses
+      a sixth-order identity and dimension reduction, as explained in Proof.md.
 related_formalizations:
   - id: https://github.com/JD-Jones-ASES/PlanarMidpoint/tree/f277b89a3b0db20872101fd61580ecced748e7c1
     relationship: adapts
@@ -36,11 +38,17 @@ related_formalizations:
       sixth-order analysis and the reduction to a smaller orthogonal factor
       enter the proof in general dimension.
 status:
+  scope: >-
+    The compared theorem proves necessity in every finite dimension.
+    The library also proves sufficiency by reflection. The question about
+    the fourth-order obstruction alone lies outside this result.
   sorry_count: 0
+  sorry_in_definitions: 0
   main_results:
     - declaration: EuclideanMidpointRigidity.euclidean_midpoint_rigidity
       file: EuclideanMidpointRigidity/Rigidity.lean
       comparator_config: comparator.json
+      sorry_count: 0
 automation:
   methods:
     - method: agent
@@ -51,11 +59,30 @@ automation:
       models: [GPT-6.2 Astra]
       framework: OpenAI Codex
       tool_setup: Lean 4 for constructing certificates and writing and checking the formal proof.
+    - method: agent
+      models: [GPT-6.3 Astra]
+      framework: OpenAI Codex
+      tool_setup: Statement documentation, source alignment, metadata and preflight workflow.
 review:
   status: self-assessed
-  notes: The formalizing agent compared the statement and its hypotheses with Section 9. The proof has not received external human peer review.
+  notes: >-
+    The formalizing agent compared the statement and its hypotheses with
+    Section 9. External human peer review and priority remain open.
 fidelity:
   divergences: >-
     Euclidean index raising represents a symmetric cubic by a commutative bilinear product
     with self-adjoint multiplication. The neighborhood-of-the-diagonal hypothesis is
     stated locally at each point using the unique short geodesic for each endpoint pair.
+    Values outside the domain are arbitrary. The conclusion is vacuous for
+    an empty domain and automatic in dimension zero.
+alignment:
+  namespace: EuclideanMidpointRigidity
+  statements:
+    - source: Nielsen and Okamura, Section 9, equation (9.1) and Conjecture 9.1
+      lean: EuclideanMidpointRigidity.euclidean_midpoint_rigidity
+      module: EuclideanMidpointRigidity.Rigidity
+      status: proved
+      note: >-
+        LocalMidpointInvariance requires the sum identity on a shared open
+        neighborhood of each diagonal point. The library constructs the
+        local maps and proves their germs agree for different choices of radius.
